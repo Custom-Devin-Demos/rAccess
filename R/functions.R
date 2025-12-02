@@ -198,6 +198,8 @@ rAccess <- R6Class(
         use_rconnect_users <- params$use_rconnect_users
         verbose <- params$verbose
         secure_mode <- params$secure_mode
+        if (is.null(verbose)) verbose <- FALSE
+        if (is.null(secure_mode)) secure_mode <- FALSE
         self$config <- raccess_config
         self$data <- raccess_config$data
 
