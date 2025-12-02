@@ -554,3 +554,29 @@ test_that("app works with no pre-existing access board", {
     session$setInputs(`iam-iam1-btnAddUsr` = "click")
   })
 })
+#######################################################################
+test_that("verbose and secure_mode default to FALSE when NULL in config", {
+  # Create a minimal config without verbose and secure_mode
+  temp_config <- tempfile(fileext = ".yml")
+  yaml::write_yaml(list(
+    module = "rAccess",
+    parameters = list(
+      app_name = "test_null_defaults",
+      board_type = "local",
+      local_board_path = tempdir()
+    ),
+    panel_str = list(
+      list(access_panel = "ADMIN"),
+      list(
+        access_panel = "TestPanel",
+        access_units = list(list(unit = "Unit1"))
+      )
+    )
+  ), temp_config)
+
+  iam <- rAccess$new(user = "test", config = temp_config)
+  expect_false(iam$verbose)
+  expect_false(iam$secure_mode)
+
+  unlink(temp_config)
+})
